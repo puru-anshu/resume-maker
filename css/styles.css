@@ -1,0 +1,1079 @@
+:root {
+  --bg-app: #0f1210;
+  --bg-panel: #161a17;
+  --bg-elevated: #1c221e;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #e8ebe8;
+  --text-muted: #9aa89d;
+  --accent: #2dd4a3;
+  --accent-dim: rgba(45, 212, 163, 0.15);
+  --radius: 10px;
+  --font-ui: "DM Sans", system-ui, sans-serif;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-app);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ——— Top bar ——— */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.65rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(15, 18, 16, 0.92);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.mode-tabs {
+  display: flex;
+  background: var(--bg-elevated);
+  border-radius: 999px;
+  padding: 3px;
+  border: 1px solid var(--border);
+}
+
+.mode-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.mode-tab:hover {
+  color: var(--text);
+}
+
+.mode-tab.is-active {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.topbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.btn:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: #222924;
+}
+
+.btn-ghost {
+  background: transparent;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1fa87a, var(--accent));
+  border-color: transparent;
+  color: #04120c;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.btn-small {
+  font-size: 0.8125rem;
+  padding: 0.3rem 0.65rem;
+}
+
+.file-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ——— Workspace ——— */
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.workspace.has-design-panel {
+  grid-template-columns: 260px minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.panel-design {
+  border-right: 1px solid var(--border);
+  background: var(--bg-panel);
+  padding: 1rem 1rem 2rem;
+  overflow-y: auto;
+}
+
+.panel-title {
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.field select,
+.field input[type="text"] {
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.field input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.value-pill {
+  float: right;
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.color-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.field input[type="color"] {
+  width: 44px;
+  height: 36px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  cursor: pointer;
+}
+
+.hex-input {
+  flex: 1;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8125rem;
+}
+
+.hint {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 1.25rem 0 0;
+}
+
+.hint code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  background: var(--bg-elevated);
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  color: var(--accent);
+}
+
+.editor-column,
+.preview-column {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.editor-column {
+  border-right: 1px solid var(--border);
+}
+
+.editor-toolbar,
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+.toolbar-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.preview-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #04120c;
+  background: var(--accent);
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+}
+
+.markdown-input {
+  flex: 1;
+  width: 100%;
+  min-height: 320px;
+  resize: none;
+  border: none;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  background: #0c0f0d;
+  color: #d1d8d3;
+  tab-size: 2;
+}
+
+.markdown-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.preview-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 1.25rem;
+  background: radial-gradient(ellipse at top, #1a2420 0%, var(--bg-app) 55%);
+}
+
+.page {
+  --resume-font: "IBM Plex Serif", Georgia, serif;
+  --resume-font-size: 11pt;
+  --resume-line-height: 1.45;
+  --resume-section-gap: 1rem;
+  --resume-accent: #1a5f4a;
+  --resume-max-width: 210mm;
+  --resume-title-align: left;
+
+  max-width: var(--resume-max-width);
+  margin: 0 auto;
+  background: #fafbf9;
+  color: #1a1d1b;
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  min-height: 297mm;
+}
+
+.page.font-dm {
+  --resume-font: "DM Sans", system-ui, sans-serif;
+}
+
+.page.font-mono {
+  --resume-font: "JetBrains Mono", monospace;
+}
+
+.resume {
+  padding: 14mm 16mm;
+  font-family: var(--resume-font);
+  font-size: var(--resume-font-size);
+  line-height: var(--resume-line-height);
+}
+
+.resume.markdown-body h1,
+.resume.markdown-body h2,
+.resume.markdown-body h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+}
+
+.resume.markdown-body h1 {
+  font-size: 1.65em;
+  color: #0f1411;
+  margin-bottom: 0.15em;
+  text-align: var(--resume-title-align, left);
+  border-bottom: 2px solid var(--resume-accent);
+  padding-bottom: 0.2em;
+}
+
+.resume.markdown-body h2 {
+  font-size: 1.08em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--resume-accent);
+  margin-top: var(--resume-section-gap);
+  margin-bottom: 0.45em;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding-bottom: 0.2em;
+}
+
+.resume.markdown-body h3 {
+  font-size: 1em;
+  margin-bottom: 0.2em;
+  color: #2c322e;
+}
+
+.resume.markdown-body p {
+  margin: 0.35em 0;
+}
+
+.resume.markdown-body ul,
+.resume.markdown-body ol {
+  margin: 0.35em 0 0.5em;
+  padding-left: 1.25em;
+}
+
+.resume.markdown-body li {
+  margin: 0.2em 0;
+}
+
+.resume.markdown-body a {
+  color: var(--resume-accent);
+  text-decoration: none;
+}
+
+.resume.markdown-body a:hover {
+  text-decoration: underline;
+}
+
+.resume.markdown-body strong {
+  font-weight: 600;
+  color: #111;
+}
+
+.resume.markdown-body hr {
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  margin: 0.85em 0;
+}
+
+.resume.markdown-body blockquote {
+  margin: 0.5em 0;
+  padding-left: 0.85em;
+  border-left: 3px solid var(--resume-accent);
+  color: #3d4540;
+}
+
+.resume.markdown-body code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.88em;
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0.08em 0.28em;
+  border-radius: 4px;
+}
+
+.resume.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+  margin: 0.5em 0;
+}
+
+.resume.markdown-body th,
+.resume.markdown-body td {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 0.35em 0.5em;
+  text-align: left;
+}
+
+.resume.markdown-body th {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* First image: float layout like Resumey hint */
+.resume.markdown-body > p:first-child img:only-child,
+.resume.markdown-body > p:first-of-type:has(img:only-child) {
+  float: right;
+  margin: 0 0 0.75em 1em;
+}
+
+.resume.markdown-body > h1 {
+  clear: both;
+}
+
+.resume.markdown-body img {
+  max-width: 120px;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border: 2px solid rgba(0, 0, 0, 0.08);
+}
+
+.resume.img-square .markdown-body img {
+  border-radius: 4px;
+}
+
+.resume.img-squircle .markdown-body img {
+  border-radius: 22%;
+}
+
+.resume.img-circle .markdown-body img {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  width: 110px;
+  max-width: 110px;
+}
+
+.blank-line {
+  display: block;
+  height: 0.75em;
+}
+
+/* ——— Template: Classic ——— */
+.page.template-classic .resume.markdown-body h1 {
+  text-align: var(--resume-title-align, left);
+  border-bottom: 2px solid var(--resume-accent);
+  padding-bottom: 0.2em;
+}
+
+/* ——— Template: Altair ——— */
+.page.template-altair .resume.markdown-body h1 {
+  font-weight: 300;
+  font-size: 2em;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0.3em;
+  color: #1a1d1b;
+}
+
+.page.template-altair .resume.markdown-body h2 {
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 500;
+  font-size: 1.05em;
+  color: var(--resume-accent);
+  border-bottom: 1px solid var(--resume-accent);
+  padding-bottom: 0.25em;
+  margin-top: calc(var(--resume-section-gap) * 1.5);
+  margin-bottom: 0.6em;
+}
+
+.page.template-altair .resume.markdown-body h3 {
+  font-weight: 600;
+  margin-bottom: 0.15em;
+}
+
+.page.template-altair .resume.markdown-body hr {
+  border-top: 1px solid rgba(0,0,0,0.06);
+  margin: 1.2em 0;
+}
+
+.page.template-altair .resume {
+  padding: 18mm 20mm;
+}
+
+/* ——— Template: Cyrus ——— */
+.page.template-cyrus .resume {
+  padding: 16mm 22mm;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.page.template-cyrus .resume.markdown-body h1 {
+  text-align: center;
+  font-size: 1.7em;
+  font-weight: 700;
+  border-bottom: 3px double var(--resume-accent);
+  padding-bottom: 0.25em;
+  margin-bottom: 0.3em;
+}
+
+.page.template-cyrus .resume.markdown-body h2 {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.05em;
+  font-size: 1.1em;
+  color: var(--resume-accent);
+  border-bottom: 1px solid rgba(0,0,0,0.15);
+  padding-bottom: 0.15em;
+  margin-top: calc(var(--resume-section-gap) * 1.3);
+}
+
+.page.template-cyrus .resume.markdown-body h3 {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.page.template-cyrus .resume.markdown-body p {
+  margin: 0.45em 0;
+}
+
+/* ——— Template: Lyra ——— */
+.page.template-lyra .resume.markdown-body h1 {
+  border-bottom: none;
+  border-left: 5px solid var(--resume-accent);
+  padding-left: 0.5em;
+  padding-bottom: 0;
+  font-size: 1.8em;
+}
+
+.page.template-lyra .resume.markdown-body h2 {
+  border-bottom: none;
+  padding-top: 0.6em;
+  margin-top: var(--resume-section-gap);
+  position: relative;
+  color: var(--resume-accent);
+}
+
+.page.template-lyra .resume.markdown-body h2::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 4px;
+  background: var(--resume-accent);
+  margin-bottom: 0.4em;
+  border-radius: 2px;
+}
+
+.page.template-lyra .resume.markdown-body h2:nth-of-type(even) {
+  background: rgba(0,0,0,0.02);
+  margin-left: -16mm;
+  margin-right: -16mm;
+  padding-left: 16mm;
+  padding-right: 16mm;
+}
+
+.page.template-lyra .resume.markdown-body h2:nth-of-type(even) ~ *:not(h2):not(h1) {
+  background: rgba(0,0,0,0.02);
+  margin-left: -16mm;
+  margin-right: -16mm;
+  padding-left: 16mm;
+  padding-right: 16mm;
+}
+
+/* ——— Template: Rigel ——— */
+.page.template-rigel .resume {
+  padding: 10mm 12mm;
+  line-height: 1.3;
+}
+
+.page.template-rigel .resume.markdown-body h1 {
+  font-size: 1.5em;
+  font-weight: 800;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0.1em;
+}
+
+.page.template-rigel .resume.markdown-body h2 {
+  display: inline-block;
+  background: var(--resume-accent);
+  color: #fff;
+  padding: 0.15em 0.6em;
+  border-radius: 999px;
+  border-bottom: none;
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: calc(var(--resume-section-gap) * 0.7);
+  margin-bottom: 0.3em;
+}
+
+.page.template-rigel .resume.markdown-body h3 {
+  font-size: 0.95em;
+  margin-bottom: 0.1em;
+}
+
+.page.template-rigel .resume.markdown-body p {
+  margin: 0.2em 0;
+}
+
+.page.template-rigel .resume.markdown-body ul,
+.page.template-rigel .resume.markdown-body ol {
+  margin: 0.2em 0 0.3em;
+}
+
+.page.template-rigel .resume.markdown-body li {
+  margin: 0.1em 0;
+}
+
+.page.template-rigel .resume.markdown-body hr {
+  margin: 0.5em 0;
+}
+
+/* ——— Template: Sirius ——— */
+.page.template-sirius .resume {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.page.template-sirius .resume.markdown-body h1 {
+  font-size: 2.2em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid #bbb;
+  padding-bottom: 0.2em;
+  margin-bottom: 0.25em;
+  color: #222;
+}
+
+.page.template-sirius .resume.markdown-body h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: #888;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 0.2em;
+}
+
+.page.template-sirius .resume.markdown-body h3 {
+  color: #333;
+  font-weight: 600;
+}
+
+.page.template-sirius .resume.markdown-body hr {
+  border-top: 1px solid #ddd;
+}
+
+.page.template-sirius .resume.markdown-body a {
+  color: var(--resume-accent);
+}
+
+.page.template-sirius .resume.markdown-body strong {
+  color: #333;
+}
+
+/* ——— Template: Vega ——— */
+.page.template-vega .resume {
+  font-family: "JetBrains Mono", monospace;
+  background: #f5f5f0;
+}
+
+.page.template-vega .resume.markdown-body h1 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.5em;
+  font-weight: 700;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.page.template-vega .resume.markdown-body h1::before {
+  content: "> ";
+  color: var(--resume-accent);
+}
+
+.page.template-vega .resume.markdown-body h2 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.95em;
+  color: var(--resume-accent);
+  border-bottom: 1px dashed rgba(0,0,0,0.15);
+  padding-bottom: 0.2em;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.page.template-vega .resume.markdown-body h2::before {
+  content: "// ";
+  color: #999;
+}
+
+.page.template-vega .resume.markdown-body h3 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.9em;
+}
+
+.page.template-vega .resume.markdown-body a {
+  color: var(--resume-accent);
+}
+
+.page.template-vega .resume.markdown-body code {
+  background: rgba(0,0,0,0.08);
+  color: var(--resume-accent);
+}
+
+/* ——— Template: Bellatrix ——— */
+.page.template-bellatrix .resume.markdown-body {
+  position: relative;
+  padding-top: 0;
+}
+
+.page.template-bellatrix .resume.markdown-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: var(--resume-secondary-color, #2c3e50);
+  z-index: 0;
+}
+
+.page.template-bellatrix .resume.markdown-body > h1:first-of-type {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-size: 1.8em;
+  font-weight: 700;
+  border-bottom: none;
+  padding: 14mm 16mm 0;
+  margin-left: -16mm;
+  margin-right: -16mm;
+  margin-bottom: 0;
+}
+
+.page.template-bellatrix .resume.markdown-body > h1:first-of-type + p {
+  position: relative;
+  z-index: 1;
+  color: rgba(255,255,255,0.85);
+  padding: 0.2em 16mm 14px;
+  margin-left: -16mm;
+  margin-right: -16mm;
+  margin-bottom: 0.5em;
+}
+
+.page.template-bellatrix .resume.markdown-body h2 {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 1em;
+  color: #1a1d1b;
+  border-bottom: 2px solid var(--resume-accent);
+  padding-bottom: 0.15em;
+}
+
+.page.template-bellatrix .resume.markdown-body a {
+  color: var(--resume-accent);
+}
+
+/* ——— Template: Indus ——— */
+.page.template-indus .resume.markdown-body {
+  position: relative;
+  padding-top: 0;
+}
+
+.page.template-indus .resume.markdown-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: var(--resume-accent);
+  z-index: 0;
+}
+
+.page.template-indus .resume.markdown-body > h1:first-of-type {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-size: 1.7em;
+  font-weight: 700;
+  border-bottom: none;
+  padding: 14mm 16mm 0;
+  margin-left: -16mm;
+  margin-right: -16mm;
+  margin-bottom: 0;
+}
+
+.page.template-indus .resume.markdown-body > h1:first-of-type + p {
+  position: relative;
+  z-index: 1;
+  color: rgba(255,255,255,0.85);
+  padding: 0.2em 16mm 14px;
+  margin-left: -16mm;
+  margin-right: -16mm;
+  margin-bottom: 0.5em;
+}
+
+.page.template-indus .resume.markdown-body h2 {
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.95em;
+  letter-spacing: 0.06em;
+  color: var(--resume-accent);
+  border-bottom: none;
+  border-left: 3px solid var(--resume-accent);
+  padding-left: 0.5em;
+  padding-bottom: 0;
+}
+
+.page.template-indus .resume.markdown-body h2 ~ *:not(h2):not(h1):not(hr) {
+  background: #f8f9f8;
+  margin-left: -0.5em;
+  margin-right: -0.5em;
+  padding: 0.3em 0.5em;
+  border-radius: 4px;
+}
+
+.page.template-indus .resume.markdown-body a {
+  color: var(--resume-accent);
+}
+
+/* ——— Template: Orion ——— */
+.page.template-orion .resume.markdown-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0;
+  padding: 0;
+}
+
+.page.template-orion .resume.markdown-body > h1:first-of-type {
+  grid-column: 2;
+  font-size: 1.7em;
+  font-weight: 700;
+  border-bottom: none;
+  padding: 14mm 16mm 0 1em;
+  margin-bottom: 0;
+}
+
+.page.template-orion .resume.markdown-body > h2 {
+  grid-column: 1;
+  background: var(--resume-secondary-color, #2c3e50);
+  color: #fff;
+  margin: 0;
+  padding: 0.6em 1em;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-weight: 600;
+}
+
+.page.template-orion .resume.markdown-body > h2:first-of-type {
+  padding-top: 14mm;
+}
+
+.page.template-orion .resume.markdown-body > :not(h2) {
+  grid-column: 2;
+  padding-left: 1em;
+  padding-right: 16mm;
+}
+
+.page.template-orion .resume.markdown-body > h3 {
+  margin-top: 0.3em;
+}
+
+.page.template-orion .resume.markdown-body > hr {
+  grid-column: 2;
+  margin: 0.5em 0;
+  margin-left: 1em;
+  margin-right: 16mm;
+}
+
+.page.template-orion .resume.markdown-body > p:first-of-type {
+  padding-top: 0.2em;
+}
+
+.page.template-orion .resume.markdown-body a {
+  color: var(--resume-accent);
+}
+
+/* ——— Template: Capella ——— */
+.page.template-capella .resume.markdown-body {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 0 1.5em;
+}
+
+.page.template-capella .resume.markdown-body > h1:first-of-type {
+  grid-column: 1 / -1;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.9em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--resume-accent);
+  padding-bottom: 0.2em;
+  margin-bottom: 0.3em;
+}
+
+.page.template-capella .resume.markdown-body > h1:first-of-type + p {
+  grid-column: 1 / -1;
+  margin-bottom: 0.5em;
+}
+
+.page.template-capella .resume.markdown-body > h2 {
+  grid-column: 1;
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--resume-accent);
+  font-weight: 600;
+  border-bottom: none;
+  padding-top: 0.3em;
+  border-right: 1px solid var(--resume-accent);
+  padding-right: 1em;
+  text-align: right;
+}
+
+.page.template-capella .resume.markdown-body > :not(h1):not(h2) {
+  grid-column: 2;
+}
+
+.page.template-capella .resume.markdown-body > hr {
+  grid-column: 1 / -1;
+  margin: 0.5em 0;
+}
+
+.page.template-capella .resume.markdown-body a {
+  color: var(--resume-accent);
+}
+
+@media (max-width: 960px) {
+  .workspace,
+  .workspace.has-design-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-column {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    min-height: 40vh;
+  }
+
+  .preview-column {
+    min-height: 50vh;
+  }
+
+  .topbar-actions {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .topbar,
+  .editor-column,
+  .panel-design,
+  .preview-toolbar,
+  .editor-toolbar {
+    display: none !important;
+  }
+
+  .workspace,
+  .workspace.has-design-panel {
+    display: block;
+  }
+
+  .preview-column {
+    display: block;
+  }
+
+  .preview-scroll {
+    padding: 0;
+    background: #fff;
+    overflow: visible;
+  }
+
+  .page {
+    box-shadow: none;
+    border-radius: 0;
+    max-width: none;
+    margin: 0;
+    min-height: auto;
+  }
+
+  .resume {
+    padding: 12mm 14mm;
+  }
+
+  @page {
+    size: var(--print-page-size, a4);
+    margin: 0;
+  }
+
+  /* Template print styles */
+  .page.template-orion .resume.markdown-body,
+  .page.template-capella .resume.markdown-body {
+    display: grid;
+  }
+
+  .page.template-orion .resume.markdown-body > h2,
+  .page.template-bellatrix .resume.markdown-body::before,
+  .page.template-indus .resume.markdown-body::before {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page.template-bellatrix .resume.markdown-body::before,
+  .page.template-indus .resume.markdown-body::before {
+    position: absolute;
+  }
+
+  .page.template-rigel .resume.markdown-body h2 {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page.template-lyra .resume.markdown-body h2:nth-of-type(even),
+  .page.template-lyra .resume.markdown-body h2:nth-of-type(even) ~ *:not(h2):not(h1) {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page.template-vega .resume {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
